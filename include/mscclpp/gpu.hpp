@@ -136,7 +136,9 @@ constexpr auto CU_POINTER_ATTRIBUTE_DEVICE_ORDINAL = HIP_POINTER_ATTRIBUTE_DEVIC
 #endif  // !defined(MSCCLPP_DEVICE_HIP)
 
 // NVLS
-#if !defined(MSCCLPP_DEVICE_HIP)
+#if defined(MSCCLPP_FORCE_DISABLE_NVLS)
+#define CUDA_NVLS_API_AVAILABLE 0
+#elif !defined(MSCCLPP_DEVICE_HIP)
 #include <linux/version.h>
 #if CUDART_VERSION < 12030
 #define CU_MEM_HANDLE_TYPE_FABRIC ((CUmemAllocationHandleType)0x8ULL)
